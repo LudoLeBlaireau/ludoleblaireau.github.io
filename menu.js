@@ -1,25 +1,15 @@
 const screenMenu = document.querySelector('#accueil');
 if (screenMenu) {
   const choices = [...document.querySelectorAll('.choice')];
-  const posters = [...document.querySelectorAll('.feature')];
   let current = 0;
-  let poster = 0;
   function select(index) {
     current = (index + choices.length) % choices.length;
     choices.forEach((choice, i) => choice.classList.toggle('active', i === current));
-  }
-  function cycle(step) {
-    screenMenu.style.setProperty('--slide-offset', step > 0 ? '18px' : '-18px');
-    poster = (poster + step + posters.length) % posters.length;
-    posters.forEach((item, i) => item.hidden = poster !== i);
-    document.querySelector('#counter').textContent = '0' + (poster + 1) + ' / 03';
   }
   choices.forEach((item, i) => {
     item.addEventListener('pointerenter', () => select(i));
     item.addEventListener('focus', () => select(i));
   });
-  document.querySelector('#prev').onclick = () => cycle(-1);
-  document.querySelector('#next').onclick = () => cycle(1);
   window.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!choices.includes(document.activeElement)) return;
